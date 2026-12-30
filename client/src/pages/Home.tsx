@@ -1,176 +1,99 @@
-/**
- * صفحة الهبوط - الإبحار في الفراغ | Void Navigation
- * 
- * Design Philosophy: Cosmic Minimalism
- * - Dark Mode with deep blacks and grays representing the void
- * - Sky blue accents (#4a9eff) for interactive elements
- * - Subtle purple accents (#7c3aed) for secondary emphasis
- * - Elegant typography using Playfair Display, Lora, and Poppins
- * - Smooth transitions and fade-in animations
- */
+import { useState } from "react";
 
-import { useEffect, useState } from 'react';
+const FACEBOOK = "https://www.facebook.com/share/1Awp3JfLzD/";
+
+const NAV = [
+  { id: "topics", label: "المحاور" },
+  { id: "vision", label: "رؤيتنا" },
+  { id: "follow", label: "تابعنا" },
+];
+
+const TOPICS = [
+  { icon: "◐", name: "الفلسفة", text: "أسئلة عن المعنى والوعي والحرية، نطرحها بهدوء ومن غير أحكام جاهزة.", ask: "هل نختار أفكارنا، أم تختارنا؟" },
+  { icon: "✧", name: "العلوم", text: "من الذرة إلى المجرة: ما الذي نعرفه، وكيف عرفناه، وأين تقف حدود المعرفة.", ask: "لماذا يوجد شيء بدلًا من لا شيء؟" },
+  { icon: "◌", name: "التأمل", text: "مساحة للتوقف وسط الزحام، وملاحظة ما يدور في الداخل.", ask: "متى آخر مرة جلست فيها مع نفسك بلا شاشة؟" },
+  { icon: "❧", name: "الأدب", text: "نصوص وحكايات تقول ما تعجز عنه المعادلات.", ask: "أي كتاب غيّر طريقة نظرتك للعالم؟" },
+];
+
+const button = "rounded-full px-7 py-3 font-bold transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300";
+const primary = `${button} bg-gradient-to-l from-sky-400 to-emerald-300 text-black`;
+const ghost = `${button} border border-white/20 text-white hover:border-emerald-300/70`;
 
 export default function Home() {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
+  const [active, setActive] = useState(0);
+  const topic = TOPICS[active];
 
   return (
-    <div className="min-h-screen bg-background text-foreground cosmic-gradient">
-      {/* Navigation Bar */}
-      <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <div className="cosmic-title text-2xl">Void Navigation</div>
-          <div className="flex gap-6">
-            <a href="#about" className="cosmic-body hover:text-accent transition-colors">
-              عن المنصة
-            </a>
-            <a href="#social" className="cosmic-body hover:text-accent transition-colors">
-              تابعنا
-            </a>
-          </div>
-        </div>
-      </nav>
+    <div dir="rtl" className="min-h-screen bg-[#05070a] text-slate-300">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#05070a]/85 backdrop-blur">
+        <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4">
+          <a href="#top" className="text-lg font-extrabold text-white">✦ الإبحار في الفراغ</a>
+          <ul className="flex gap-6 text-sm">
+            {NAV.map((n) => (
+              <li key={n.id}><a href={`#${n.id}`} className="hover:text-emerald-300">{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </header>
 
-      {/* Hero Section */}
-      <section className="min-h-screen flex items-center justify-center px-4 py-20">
-        <div className={`text-center max-w-4xl mx-auto ${isVisible ? 'fade-in-up' : 'opacity-0'}`}>
-          {/* Main Title */}
-          <h1 className="cosmic-title text-5xl md:text-7xl mb-8 leading-tight">
-            الإبحار في الفراغ
-            <br />
-            <span className="text-accent">Void Navigation</span>
-          </h1>
-
-          {/* Divider */}
-          <div className="cosmic-divider"></div>
-
-          {/* Subtitle */}
-          <p className="cosmic-body text-lg md:text-xl mb-8 max-w-2xl mx-auto leading-relaxed">
-            منصة شبابية تثقيفية تبحث في تقاطعات الفلسفة والعلوم والأدب. نحن نؤمن أن "الفراغ" ليس عدماً، بل هو المختبر الأكبر الذي تولد فيه أعظم الأفكار والنجوم.
-          </p>
-
-          {/* CTA Button */}
-          <div className="flex justify-center gap-4 flex-wrap">
-            <a href="#about" className="cosmic-button cosmic-transition">
-              اكتشف المزيد
-            </a>
-            <a 
-              href="https://www.facebook.com/share/1Awp3JfLzD/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="cosmic-button cosmic-transition"
-              style={{ background: 'linear-gradient(135deg, #7c3aed 0%, #4a9eff 100%)' }}
-            >
-              تابعنا على فيسبوك
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="py-20 px-4 border-t border-border">
-        <div className="container mx-auto">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
-            <div className={`${isVisible ? 'fade-in-up' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
-              <h2 className="cosmic-subtitle text-4xl mb-6">رؤيتنا</h2>
-              <p className="cosmic-body text-lg mb-6">
-                في عالم يتسارع نحو التخصص الضيق، نؤمن بأهمية الفهم الشامل الذي يجمع بين الفلسفة والعلوم والأدب. المعرفة الحقيقية تولد من التقاطعات، من الحوارات بين التخصصات المختلفة.
-              </p>
-              <p className="cosmic-body text-lg mb-6">
-                منصتنا تهدف إلى تجميع الشباب الفضولي الذين يسعون لفهم العالم من زوايا متعددة. نحن نؤمن أن الفراغ—سواء كان فلسفياً أو علمياً أو أدبياً—ليس مكاناً للخوف، بل هو مختبر للاستكشاف والإبداع.
-              </p>
-              <p className="cosmic-body text-lg">
-                كل فكرة عظيمة بدأت في الفراغ. كل نجم وُلد من سحابة من الغبار والغاز. كل عمل أدبي خالد نشأ من فراغ الصفحة البيضاء. نحن هنا لنساعدك على ملء هذا الفراغ بالمعنى والجمال.
-              </p>
-            </div>
-
-            {/* Right Visual */}
-            <div className={`flex justify-center items-center ${isVisible ? 'fade-in-up' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
-              <div className="w-full h-96 rounded-lg cosmic-glow flex items-center justify-center border border-border">
-                <div className="text-center">
-                  <div className="text-6xl mb-4">✦</div>
-                  <p className="cosmic-body text-sm">الفراغ هو المختبر الأكبر</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="py-20 px-4 border-t border-border">
-        <div className="container mx-auto">
-          <h2 className="cosmic-subtitle text-4xl mb-12 text-center">ما نقدمه</h2>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Feature 1 */}
-            <div className={`p-8 rounded-lg border border-border cosmic-transition hover:cosmic-glow ${isVisible ? 'fade-in-up' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
-              <div className="text-4xl mb-4">📚</div>
-              <h3 className="cosmic-subtitle text-xl mb-4">محتوى فكري</h3>
-              <p className="cosmic-body">
-                مقالات وأبحاث تجمع بين الفلسفة والعلوم والأدب، تكتبها عقول شابة فضولية.
-              </p>
-            </div>
-
-            {/* Feature 2 */}
-            <div className={`p-8 rounded-lg border border-border cosmic-transition hover:cosmic-glow ${isVisible ? 'fade-in-up' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
-              <div className="text-4xl mb-4">💬</div>
-              <h3 className="cosmic-subtitle text-xl mb-4">حوارات مفتوحة</h3>
-              <p className="cosmic-body">
-                منتديات ونقاشات حية حول أفكار تشغل بال الشباب المثقف.
-              </p>
-            </div>
-
-            {/* Feature 3 */}
-            <div className={`p-8 rounded-lg border border-border cosmic-transition hover:cosmic-glow ${isVisible ? 'fade-in-up' : 'opacity-0'}`} style={{ animationDelay: '0.6s' }}>
-              <div className="text-4xl mb-4">🌟</div>
-              <h3 className="cosmic-subtitle text-xl mb-4">مجتمع نابض</h3>
-              <p className="cosmic-body">
-                تجمع من الشباب الذين يؤمنون بقوة الفكر والحوار والإبداع.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Social Media Section */}
-      <section id="social" className="py-20 px-4 border-t border-border">
-        <div className="container mx-auto">
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className="cosmic-subtitle text-4xl mb-8">تابعنا</h2>
-            <p className="cosmic-body text-lg mb-12">
-              انضم إلى مجتمعنا على فيسبوك واستمع إلى آخر الأفكار والنقاشات
+      <main id="top">
+        <section className="relative overflow-hidden px-5 py-24 text-center md:py-36">
+          <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-sky-500/20 blur-[120px]" />
+          <div className="relative mx-auto max-w-3xl">
+            <p className="mb-4 text-sm font-semibold text-emerald-300">فلسفة · علوم · تأمل · أدب</p>
+            <h1 className="mb-6 text-5xl font-extrabold leading-tight text-white md:text-7xl">الإبحار في الفراغ</h1>
+            <p className="mx-auto mb-10 max-w-xl text-lg leading-loose">
+              الفراغ ليس عدمًا، بل المساحة التي تولد فيها الأفكار. محتوى للشباب الفضولي الذي يحب أن يسأل قبل أن يجيب.
             </p>
-            
-            <a 
-              href="https://www.facebook.com/share/1Awp3JfLzD/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="cosmic-button cosmic-transition inline-block text-lg"
-            >
-              تابعنا على فيسبوك
-            </a>
+            <div className="flex flex-wrap justify-center gap-4">
+              <a href="#topics" className={primary}>ابدأ الرحلة</a>
+              <a href={FACEBOOK} target="_blank" rel="noopener noreferrer" className={ghost}>تابعنا على فيسبوك</a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Footer */}
-      <footer className="border-t border-border py-12 px-4 bg-card">
-        <div className="container mx-auto">
-          <div className="text-center">
-            <p className="cosmic-body">
-              الإبحار في الفراغ © 2026
-            </p>
-            <p className="cosmic-body text-sm text-muted-foreground mt-2">
-              منصة شبابية تثقيفية
-            </p>
+        <section id="topics" className="scroll-mt-24 border-t border-white/10 px-5 py-20">
+          <div className="mx-auto max-w-5xl">
+            <h2 className="mb-10 text-center text-3xl font-extrabold text-white">محاور الرحلة</h2>
+            <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+              {TOPICS.map((t, i) => (
+                <button key={t.name} type="button" aria-pressed={i === active} onClick={() => setActive(i)}
+                  className={`rounded-2xl border p-5 transition ${i === active ? "border-emerald-300 bg-emerald-300/10 text-white" : "border-white/10 bg-white/[0.03] hover:border-sky-400/60"}`}>
+                  <span aria-hidden className="mb-2 block text-3xl text-sky-300">{t.icon}</span>
+                  <span className="font-bold">{t.name}</span>
+                </button>
+              ))}
+            </div>
+            <div aria-live="polite" className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center">
+              <p className="mb-6 text-lg leading-loose">{topic.text}</p>
+              <p className="text-sm text-emerald-300">سؤال للتفكير</p>
+              <p className="mt-2 text-2xl font-bold text-white">{topic.ask}</p>
+              <a href={FACEBOOK} target="_blank" rel="noopener noreferrer" className={`${ghost} mt-8 inline-block`}>شاركنا رأيك</a>
+            </div>
           </div>
-        </div>
+        </section>
+
+        <section id="vision" className="scroll-mt-24 border-t border-white/10 px-5 py-20">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="mb-8 text-3xl font-extrabold text-white">رؤيتنا</h2>
+            <p className="mb-5 text-lg leading-loose">
+              في عالم يتسارع نحو التخصص الضيق، نؤمن بالفهم الذي يجمع الفلسفة والعلوم والأدب. المعرفة تنمو عند التقاطعات، وفي الحوار بين التخصصات.
+            </p>
+            <blockquote className="border-r-4 border-emerald-300 pr-5 text-xl font-semibold leading-loose text-white">
+              كل نجم وُلد من سحابة غبار، وكل نص خالد بدأ من صفحة بيضاء.
+            </blockquote>
+          </div>
+        </section>
+
+        <section id="follow" className="scroll-mt-24 border-t border-white/10 px-5 py-20 text-center">
+          <h2 className="mb-4 text-3xl font-extrabold text-white">أكمل الإبحار معنا</h2>
+          <p className="mb-8 text-lg">المنشورات والنقاشات على صفحتنا في فيسبوك.</p>
+          <a href={FACEBOOK} target="_blank" rel="noopener noreferrer" className={`${primary} inline-block`}>زيارة الصفحة</a>
+        </section>
+      </main>
+
+      <footer className="border-t border-white/10 px-5 py-8 text-center text-sm text-slate-500">
+        الإبحار في الفراغ © 2026
       </footer>
     </div>
   );
